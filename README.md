@@ -1,5 +1,3 @@
-<h1 align="center">Scoop-EcoPaste</h1>
-
 <p align="center">
   English | <a href="./README.zh-CN.md">简体中文</a>
 </p>
