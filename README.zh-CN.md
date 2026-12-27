@@ -6,23 +6,21 @@
 
 <p align="center"><a href="https://github.com/ayangweb/EcoPaste">EcoPaste</a> 的 Scoop 桶。</p>
 
-<h3 align="center">安装</h3>
+## 安装
 
 ```powershell
 scoop bucket add scoop-ecopaste https://github.com/ayangweb/Scoop-EcoPaste
 scoop install ecopaste
 ```
 
-<h3 align="center">更新</h3>
+## 更新
 
 ```powershell
 scoop update ecopaste
 ```
 
-<h3 align="center">卸载</h3>
+## 卸载
 
 ```powershell
 scoop uninstall ecopaste
 ```
-
-<p align="center">卸载不会删除 <code>%LOCALAPPDATA%\com.ayangweb.eco-paste</code> 中的剪贴板历史和设置。</p>
