@@ -6,20 +6,20 @@
 
 <p align="center"><a href="https://github.com/ayangweb/EcoPaste">EcoPaste</a> 的 Scoop 桶。</p>
 
-<h2 align="center">安装</h2>
+<h3 align="center">安装</h3>
 
 ```powershell
 scoop bucket add scoop-ecopaste https://github.com/ayangweb/Scoop-EcoPaste
 scoop install ecopaste
 ```
 
-<h2 align="center">更新</h2>
+<h3 align="center">更新</h3>
 
 ```powershell
 scoop update ecopaste
 ```
 
-<h2 align="center">卸载</h2>
+<h3 align="center">卸载</h3>
 
 ```powershell
 scoop uninstall ecopaste

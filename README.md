@@ -6,20 +6,20 @@
 
 <p align="center">Scoop bucket for <a href="https://github.com/ayangweb/EcoPaste">EcoPaste</a>.</p>
 
-<h2 align="center">Install</h2>
+<h3 align="center">Install</h3>
 
 ```powershell
 scoop bucket add scoop-ecopaste https://github.com/ayangweb/Scoop-EcoPaste
 scoop install ecopaste
 ```
 
-<h2 align="center">Update</h2>
+<h3 align="center">Update</h3>
 
 ```powershell
 scoop update ecopaste
 ```
 
-<h2 align="center">Uninstall</h2>
+<h3 align="center">Uninstall</h3>
 
 ```powershell
 scoop uninstall ecopaste
