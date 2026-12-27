@@ -1,0 +1,50 @@
+name: Update manifest
+
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to use instead of the latest stable release
+        required: false
+        type: string
+      force:
+        description: Regenerate the manifest even when the version is unchanged
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-ecopaste-manifest
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Update manifest
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          INPUT_TAG: ${{ inputs.tag }}
+          INPUT_FORCE: ${{ inputs.force }}
+        run: ./scripts/update-manifest.ps1
+      - name: Commit and push
+        shell: bash
+        run: |
+          if [ -z "$(git status --porcelain -- bucket/ecopaste.json)" ]; then
+            echo "Manifest is already up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add bucket/ecopaste.json
+          version="$(jq -r .version bucket/ecopaste.json)"
+          git commit -m "chore: update ecopaste to v${version}"
+          git push
